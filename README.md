@@ -1,88 +1,90 @@
-# Nano Banana 3 用法全指南（含 ChatGPT Images 2.6 同提示词横测 & 教学实操库）
+# Nano Banana 3 用法全指南（含 ChatGPT Images 2.6 横測 & 空間／海報／GIF 實戰教學庫）
 
-> **从「平面 AI 抽卡」走向「直接进 Photoshop / Figma / 3D 管线接着干活」的完整实战教学指南。**  
-> 本仓库收录 8 组同提示词实测对比（附指令、耗时、分辨率、Alpha 占比与翻车剖析）、Gemini 作图空间 6 大实拍爆改玩法、HEX 实拍控色／实例分割／3D 法线贴图、`@品牌风格` 工作台模板，以及课堂可直接跑的 Alpha 检核脚本。
+> **從「平面 AI 抽卡」走向「直接進 Photoshop / Figma / 3D 管線接著幹活」的完整繁體中文教學指南。**  
+> 本倉庫完整收錄 **8 組同提示詞橫測**、**Gemini 作圖空間 6 大實拍爆改（藍調時刻、溫室空間改造、高角度俯拍、瑞士網格巨字 3D 前後景穿插、時尚 Lookbook）**、**實拍 HEX 精準控色 & 6 物體實例分割**、**`1:1` 動態 GIF 貼圖工作流**、**`@品牌風格` 模板**，以及 **20 張經 Google Flow（`Nano Banana 3`）實跑驗證的對照圖與可播放動圖**。
 
-[![Guide](https://img.shields.io/badge/Docs-7_Chapters-1C6BA0?style=flat-square)](docs/02-8-benchmarks-nb3-vs-gpt26.md)
-[![Teaching Labs](https://img.shields.io/badge/Classroom-4_Hands--On_Labs-C47A3A?style=flat-square)](docs/06-decision-guide-and-teaching-lab.md)
-[![Alpha QA Tool](https://img.shields.io/badge/Script-verify__alpha__layers.py-2F3E2E?style=flat-square)](scripts/verify_alpha_layers.py)
+[![Guide](https://img.shields.io/badge/教學文件-7_大章節-1C6BA0?style=flat-square)](docs/02-8-benchmarks-nb3-vs-gpt26.md)
+[![Live Showcase](https://img.shields.io/badge/Flow_實跑成果-20_組實測圖與GIF-B82E22?style=flat-square)](#-google-flownano-banana-3課堂實跑成果牆)
+[![Classroom Labs](https://img.shields.io/badge/課堂實驗-6_Hands--On_Labs-C47A3A?style=flat-square)](docs/06-decision-guide-and-teaching-lab.md)
+[![Alpha QA Tool](https://img.shields.io/badge/檢核工具-verify__alpha__layers.py-2F3E2E?style=flat-square)](scripts/verify_alpha_layers.py)
 [![License: MIT](https://img.shields.io/badge/License-MIT-141414?style=flat-square)](LICENSE)
 
 ---
 
 ## 📚 原文引用（Citation）
 
-本教学指南整理、补充指令与教学结构化笔记自 **Adrian Punk (`@AdrianPunk115`)** 于 2026 年 12 月 10 日发布的长文实测：
+本教學指南核心架構與實測架構整理自 **Adrian Punk (`@AdrianPunk115`)** 於 2026 年 12 月 10 日發布的原創長文評測，並由本倉庫補齊 Google Flow 繁體中文實跑對照圖、空間改造與 GIF 轉換腳本：
 
 > **Adrian Punk (`@AdrianPunk115`). (2026, December 10).** *巨详细！Nano Banana 3用法全指南（含Image2.6 横测）* [X Article].  
-> 原文链接：https://x.com/AdrianPunk115/status/2130996414348234799
+> 原文連結：https://x.com/AdrianPunk115/status/2130996414348234799
 
-详细 APA / BibTeX 引用与同系列课程链接请见 [docs/citations.md](docs/citations.md)。
-
----
-
-## ⚡ 8 组同提示词实测一览表（Nano Banana 3 vs ChatGPT Images 2.6）
-
-| 实测场景 | Nano Banana 3 实测结果 | ChatGPT Images 2.6 实测结果 | 关键教学结论 |
-| :--- | :--- | :--- | :--- |
-| **1. 中文海报＋HEX 色号** | `35.2s` · `1752×2336` · 留白克制如独立杂志 | `21.7s` · `1086×1448` · 速度更快、主体饱满 | NB3 胜在印刷级清晰度与留白；2.6 胜在社媒直出速度 |
-| **2. 局部换道具＋改标题** | `37.3s` · **自动删陶瓷杯柄并补全牛皮纸小票** | `20.1s` · **翻车：深绿陶瓷柄焊死在玻璃杯上** | NB3 空间遮挡补全远胜 2.6，商业改稿不穿帮 |
-| **3. 一句话拆 3 透明图层** | `86.3s` · 吐 3 张 `1752×2336` 原位 PNG (`0% / 94.5% / 95.3%`) | 卡 2 分钟吐假棋盘格拼图（无拆层功能） | **NB3 独家王牌**：原座标对齐，直进 PS / Figma |
-| **4. 透明贴纸＋换拉丝银** | `71.1s→55.5s` · `2048×2048` 3/4 立体 (`64.9%→64.9%`) | `23.2s→29.2s` · `1312×1199` 正视图 (`35.0%→34.5%`) | 两者皆真透明（Alpha=0）；NB3 轮廓零飘移且更立体 |
-| **5. 1:1 微信循环 GIF** | 网页版选 GIF 禁用 `1:1/3:4/4:3`，跑 `9:16` (`2.4 MB`) | `71.6s` · **`411×402` (`486 KB`) 1:1 开箱直用** | **2.6 完胜**：做 1:1 微信动图暂时不能退掉 2.6 |
-| **6. 联网中文建筑信息图** | 须加「不要输出代码」；`51.3s` 出 `2720×1530` 图鉴 | `41.4s` · `1672×941` 一次联网补齐冷门史实 | 联网省心看 2.6；大屏锐利文本图鉴看 NB3 |
-| **7. 日系胶片人像** | 肤质自然无磨皮感，白瓷砖与自然光通透 | 柔焦颗粒过重，偏发灰发黄 AI 滤镜味 | 人像写实与色彩耐看度 **NB3 完胜** |
-| **8. 3D 表面法线贴图** | `2048×2048` · 顶绿／左青／正蓝紫朝向正确 | `1254×1254` · 顶面误画蓝紫，沦为发光滤镜 | 做 3D / 游戏 / 影视重打光必用 **NB3** |
-
-👉 查看每组的完整可用 Prompt、实测成图细节与避坑剖析：**[docs/02-8-benchmarks-nb3-vs-gpt26.md](docs/02-8-benchmarks-nb3-vs-gpt26.md)**
+詳細 APA / BibTeX 引用與同系列課程倉庫請見 [docs/citations.md](docs/citations.md)。
 
 ---
 
-## 🖼️ Google Flow（Nano Banana 3）课堂实跑成果墙（`0 积分`实测）
+## 🖼️ Google Flow（Nano Banana 3）課堂實跑成果牆
 
-全部图片均于内置浏览器 **Google Flow（`Nano Banana 3` · `2K` · `Thinking: High` · `0 credits`）** 按本指南指令实际跑出，学生可对照指令直接预览输出效果（原生透明图层与贴纸保留真实 RGBA PNG 可供下载测试）：
+> 以下展示圖片與動圖均於內建瀏覽器 **Google Flow（`Nano Banana 3` · `2K` · `Thinking: High` · `0 積分`；僅實測 5 動圖動畫片段使用 `Veo 3.1 - Lite 4s` 花費 `5 積分`）** 實際跑出。**全數圖文皆已切換為標準繁體中文**，學生可點擊上方各章查看完整「指令 → 成果」對照。
 
-| 1. 中文海报＋品牌色号 | 2. 局部换杯＋自动补小票 | 3A. 图层 0 自动补全底图 | 3B. 图层 1 真透明 PNG (`91.0%`) |
+### A. 繁體中文商業海報、局部修圖、真透明拆層與 3D 法線
+
+| 1. 繁體中文海報＋色號 | 2. 局部換冰美式＋自動補小票 | 3A. 圖層 0 自動補全底圖 | 3B. 圖層 1 真透明 PNG (`94.9%`) |
 | :---: | :---: | :---: | :---: |
-| <img src="images/test01_coffee_poster.jpg" width="200" alt="Test 1"> | <img src="images/test02_local_edit_iced.jpg" width="200" alt="Test 2"> | <img src="images/test03_layer0_bg.jpg" width="200" alt="Test 3 Layer 0"> | <img src="images/test03_layer1_subject.png" width="200" alt="Test 3 Layer 1"> |
+| <img src="images/test01_coffee_poster.jpg" width="190" alt="實測 1"> | <img src="images/test02_local_edit_iced.jpg" width="190" alt="實測 2"> | <img src="images/test03_layer0_bg.jpg" width="190" alt="圖層 0"> | <img src="images/test03_layer1_subject.png" width="190" alt="圖層 1"> |
 
-| 4A. 原生透明贴纸 (`63.9% Alpha`) | 4B. 保轮廓改拉丝银 (`63.9% Alpha`) | 7. 日系胶片人像 (Portra 400) | 8. 3D 表面法线贴图 |
+| 4A. 原生透明貼紙 (`63.9% Alpha`) | 4B. 保輪廓改拉絲銀 (`63.9% Alpha`) | 5. 實戰 `1:1` 動態 GIF (`346 KB`) | 8. 3D 表面法線貼圖 |
 | :---: | :---: | :---: | :---: |
-| <img src="images/test04a_camera_olive.png" width="200" alt="Test 4A"> | <img src="images/test04b_camera_silver.png" width="200" alt="Test 4B"> | <img src="images/test07_film_portrait.jpg" width="200" alt="Test 7"> | <img src="images/test08_normal_map.jpg" width="200" alt="Test 8"> |
+| <img src="images/test04a_camera_olive.png" width="190" alt="實測 4A"> | <img src="images/test04b_camera_silver.png" width="190" alt="實測 4B"> | <img src="images/test05_wechat_1x1.gif" width="190" alt="實測 5 GIF"> | <img src="images/test08_normal_map.jpg" width="190" alt="實測 8 法線"> |
 
-| 6. 16:9 建筑对照手绘信息图（防呆指令：`不要输出代码，直接出图`） |
+### B. 空間改造、高張力瑞士網格前後景穿插、實拍 HEX 改色、實例分割與 Lookbook
+
+| 陰天轉藍調時刻 (`Before → After`) | 咖啡館爆改溫室花園 (`Greenhouse`) | 高張力瑞士網格＋巨字 3D 前後穿插 |
+| :---: | :---: | :---: |
+| <img src="images/play01_cloudy_bay_before.jpg" width="120"> → <img src="images/play01_bluehour_after.jpg" width="120"> | <img src="images/play02_cafe_before.jpg" width="120"> → <img src="images/play02_greenhouse_after.jpg" width="120"> | <img src="images/play06_arcade_before.jpg" width="120"> → <img src="images/play06_swiss_poster_after.jpg" width="120"> |
+
+| 實拍 HEX 沙發改焦糖橙 `#D95D2B` | 低角度轉 80° 俯拍 → 6 物體實例分割 | 咖啡館抓拍 → 美術館先鋒 Lookbook |
+| :---: | :---: | :---: |
+| <img src="images/play02_cafe_before.jpg" width="120"> → <img src="images/play04_hex_recolor_after.jpg" width="120"> | <img src="images/play03_overhead_after.jpg" width="120"> → <img src="images/play05_segmentation_mask.jpg" width="120"> | <img src="images/play07_casual_portrait_before.jpg" width="130"> → <img src="images/play07_lookbook_after.jpg" width="130"> |
+
+| 實測 6：16:9 繁體中文手繪建築資訊圖（防呆指令：`不要輸出程式碼，直接出圖`） |
 | :---: |
-| <img src="images/test06_arch_infographic.jpg" width="680" alt="Test 6 Architectural Infographic"> |
+| <img src="images/test06_arch_infographic.jpg" width="680" alt="實測 6 百年地標建築對照"> |
 
 ---
 
-## 📖 章节目录（教学指南全集）
+## 📖 章節目錄（繁體中文教學全集）
 
-| 章节 | 内容重点 |
+| 章節 | 內容重點 |
 | :--- | :--- |
-| **[01｜内核更新与 API 定价](docs/01-whats-new-and-pricing.md)** | 12/8 更新 5 大突破、为何叫板 Photoshop，以及 NB3 (`$0.0336–$0.0504`) vs GPT 2.6 Token 计价全对比 |
-| **[02｜8 组同提示词横测详解](docs/02-8-benchmarks-nb3-vs-gpt26.md)** | 含完整可拷贝指令、指令出来会长什么样、实测秒数／分辨率／穿帮点与避坑咒语（「不要输出代码，直接出图」） |
-| **[03｜Gemini 作图空间 6 大玩法](docs/03-gemini-workspace-6-workflows.md)** | 6 大频道操作路径：`@bluehour` 救阴天、爆改温室、一键换俯拍、瑞士网格巨字穿插、时尚 Lookbook、交互选择卡片 HEX 改色 |
-| **[04｜底层专业能力与 API](docs/04-pro-vision-and-api-features.md)** | 实拍照片 HEX 改色（含玻璃透视第二排沙发）、自订字体、实例分割（1 豆 3 喝）、深度估计、3D 法线、SVG 与 8K 超分 |
-| **[05｜「创建品牌风格」实战](docs/05-brand-style-workshop.md)** | 从单一墨镜猴 Logo 延展成独立茶饮品牌 `@punktea`：两张基准图指令＋工作台配置＋一句话三套商业物料 |
-| **[06｜选型决策与 4 个课堂实验](docs/06-decision-guide-and-teaching-lab.md)** | 谁可以退订 ChatGPT vs 谁该保留＋明天上课可直接带做的 4 个 Hands-On Labs |
-| **[07｜引用与延伸阅读](docs/citations.md)** | 原文 APA / BibTeX 引用与相关教学仓库链接 |
+| **[01｜核心更新與 API 定價](docs/01-whats-new-and-pricing.md)** | 12/8 更新 5 大突破、為何叫板 Photoshop，以及 NB3 (`$0.0336–$0.0504`) vs GPT 2.6 Token 計價全對比 |
+| **[02｜8 組同提示詞橫測詳解](docs/02-8-benchmarks-nb3-vs-gpt26.md)** | 含繁體中文實跑圖、可播放動態 GIF、完整指令、實測秒數／解析度／穿幫點與「禁程式碼」避坑咒語 |
+| **[03｜Gemini 作圖空間 6 大玩法](docs/03-gemini-workspace-6-workflows.md)** | **`@bluehour` 救陰天、`Greenhouse` 爆改溫室、一鍵換俯拍、瑞士網格 3D 穿插海報、時尚 Lookbook、互動選擇卡片 HEX 改色** |
+| **[04｜底層專業能力與 API](docs/04-pro-vision-and-api-features.md)** | **實拍 HEX 改色（連玻璃隔斷後沙發同步變色）、6 物體像素級實例分割、深度估計、3D 法線、原生 SVG 與 8K 超分** |
+| **[05｜「創建品牌風格」實戰](docs/05-brand-style-workshop.md)** | 從單一墨鏡猴 Logo 延展成獨立茶飲品牌 `@punktea`：60–30–10 色彩規範＋工作台配置＋一句話三套商業物料 |
+| **[06｜選型決策與 6 個課堂實驗](docs/06-decision-guide-and-teaching-lab.md)** | 11 維度總評表、退訂決策樹＋明天上課可直接帶做的 **6 個 Hands-On Labs** |
+| **[07｜引用與延伸閱讀](docs/citations.md)** | 原文 APA / BibTeX 引用與同系列教學倉庫連結 |
 
 ---
 
-## 🛠️ 课堂附赠工具与模板
+## 🛠️ 課堂實用工具與模板（`scripts/` & `templates/`）
 
-1. **品牌视觉准则 Markdown 模板：** [`templates/brand-style-guidelines-template.md`](templates/brand-style-guidelines-template.md)  
-   直接改写品牌名称、5 色 HEX 与禁止项，上传至 Gemini「库 → 样式 → 准则」即可创建专属 `@brand`。
-2. **Alpha 真透明与图层对齐验证脚本：** [`scripts/verify_alpha_layers.py`](scripts/verify_alpha_layers.py)  
-   课堂现场检查 AI 输出的是「真 Alpha 透明信道 (`alpha=0`)」还是「实心假灰白棋盘格」，并一键生成棋盘格预览图：
+1. **品牌視覺準則 Markdown 模板：** [`templates/brand-style-guidelines-template.md`](templates/brand-style-guidelines-template.md)  
+   直接改寫品牌名稱、5 色 HEX 與禁止項，上傳至 Gemini「庫 → 樣式 → 準則」即可建立專屬 `@brand`。
+2. **Alpha 真透明與圖層對齊驗證腳本：** [`scripts/verify_alpha_layers.py`](scripts/verify_alpha_layers.py)  
+   課堂現場檢查 AI 輸出的是「真 Alpha 透明通道 (`alpha=0`)」還是「實心假灰白棋盤格」，並一鍵生成棋盤格預覽圖：
    ```bash
-   python scripts/verify_alpha_layers.py layer0.png layer1.png layer2.png --preview qa_checkerboard.jpg
+   python scripts/verify_alpha_layers.py images/test03_layer0_bg.jpg images/test03_layer1_subject.png --preview qa_checkerboard.jpg
+   ```
+3. **Flow 動畫轉 `1:1` 微信／LINE 貼圖 GIF 腳本：** [`scripts/mp4_to_wechat_gif.py`](scripts/mp4_to_wechat_gif.py)  
+   將 `Veo 3.1 - Lite` (`4s`) 產出的角色動圖影片，一鍵壓縮為 `< 500 KB` 的 `1:1`（`280×280`）與 `9:16`（`360×640`）循環 GIF：
+   ```bash
+   python scripts/mp4_to_wechat_gif.py mascot_anim.mp4 --out-1x1 images/test05_wechat_1x1.gif --out-9x16 images/test05_vertical_9x16.gif
    ```
 
 ---
 
-## 🔗 搭配课程使用的同系列仓库
+## 🔗 同系列繁體中文 AI 教學倉庫
 
-- **[nutcelvischen-jpg/nano-banana-3-prompting](https://github.com/nutcelvischen-jpg/nano-banana-3-prompting)** — Google Cloud 官方《Ultimate Nano Banana 3 Prompting Guide》Agent Skill（Thinking 等级、摄影师演示文稿公式、Keep Clause 多轮编辑原则）。
-- **[nutcelvischen-jpg/flow-brand-tvc](https://github.com/nutcelvischen-jpg/flow-brand-tvc)** — `Gemini 4 Neon + Google Flow` 三层混合 TVC 商业大片 Agent Skill（含春水堂珍珠奶茶 1080×1920 50fps 完整案例）。
+- **[nutcelvischen-jpg/flow-brand-tvc](https://github.com/nutcelvischen-jpg/flow-brand-tvc)** — `Gemini 4 Neon + Google Flow` 三層混合 50fps 品牌商業大片 Skill（附春水堂珍珠奶茶完整繁體中文案例與成片）
+- **[nutcelvischen-jpg/blendy-hero-skill](https://github.com/nutcelvischen-jpg/blendy-hero-skill)** — 零框架單檔全螢幕多口味輪播 Hero 網頁 × Google Flow Nano Banana 3 2×2 透明圖集換膚 Skill
+- **[nutcelvischen-jpg/nano-banana-3-prompting](https://github.com/nutcelvischen-jpg/nano-banana-3-prompting)** — Google Cloud 官方《Ultimate Nano Banana 3 Prompting Guide》Agent Skill
