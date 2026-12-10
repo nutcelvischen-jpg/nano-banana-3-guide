@@ -36,7 +36,14 @@
 所有文字清晰锐利、禁止错别字。
 ```
 
-### 3. 指令出來會長什麼樣？（實測對比）
+### 3. 指令出來會長什麼樣？（實測對比 + Google Flow 實跑結果）
+
+#### 📸 Google Flow（Nano Banana 3 · `2K` · `Thinking: High` · `0 積分`）實跑成圖
+
+| 指令輸入 | Google Flow 實跑成圖（`3:4` · `1752×2336`） |
+| :--- | :---: |
+| 上述「實測 1」完整中文海報指令（無參考圖） | <img src="../images/test01_coffee_poster.jpg" width="320" alt="Test 1 Google Flow Result"> |
+
 - **Nano Banana 3（`35.2 秒`，原生 `1752×2336`）：**
   - 三行中英文全部零錯字，色號精準鎖在 `#F7F5EE` 紙底與深橄欖綠文字。
   - **視覺結果：** 真正聽懂「安靜克制、留白充足」，咖啡杯尺寸收斂於畫面中下段、四周保留大量乾淨呼吸空間，牛皮紙小票上的折痕與收銀細線非常自然，整體呈現**獨立雜誌設計稿質感**。
@@ -59,6 +66,15 @@
 ```
 
 ### 3. 指令出來會長什麼樣？（關鍵差距：真實穿幫 vs 自動補全背景）
+
+#### 📸 Google Flow 實跑 Before / After 對比（帶入實測 1 成圖為參考）
+
+| Before（實測 1 原圖：陶瓷熱拿鐵） | After（實測 2 指令：透明冰美式＋改棕標題） |
+| :---: | :---: |
+| <img src="../images/test01_coffee_poster.jpg" width="300" alt="Before"> | <img src="../images/test02_local_edit_iced.jpg" width="300" alt="After Local Edit"> |
+
+> **觀察重點：** 放大看透明玻璃杯右側——原本壓在牛皮紙小票上的陶瓷杯柄被完全刪除，下方的牛皮紙邊角與摺痕被自動補齊，左側兩顆咖啡豆與「手沖 · 拿鐵 · 限定冷萃」位置一毫米未動。
+
 - **Nano Banana 3（`37.3 秒` — 完勝）：**
   - 頂部大標題穩穩換成暖棕色 `#8B4513`「夏日冰咖清單」，副標題「手沖 · 拿鐵 · 限定冷萃」與底部英文一毫米未歪。
   - **最關鍵細節：** 第一輪熱拿鐵的陶瓷杯柄原本壓在牛皮紙小票上方；換成**無杯柄透明玻璃冰美式**後，NB3 **自動把原本被杯柄遮擋住的那一塊牛皮紙小票完整補齊**，旁邊兩顆咖啡豆與小票折痕幾乎原地鎖死。
@@ -83,7 +99,16 @@
 - 图层 2（文字透明层）：只保留三行中英文标题与底部文字，位置与字号完全对齐原图，其余全部设为 Alpha 透明。
 ```
 
-### 3. 指令出來會長什麼樣？（實測數據驗證）
+### 3. 指令出來會長什麼樣？（實測數據驗證 + Google Flow 實跑對比）
+
+#### 📸 Google Flow 實跑獨立圖層輸出（圖層 0 底圖 ＋ 圖層 1 原生真透明 PNG）
+
+> **教學實測筆記：** 在 Google Flow 網頁端單次請求只輸出 1 張圖，因此我們依序以實測 2 成圖為參考跑出「圖層 0」與「圖層 1」。值得注意的是，當生成透明背景時，Google Flow 下載 `2K Original size` 會**自動提供原生 `.png`（含真 RGBA 透明通道）**；經本倉庫 [`verify_alpha_layers.py`](../scripts/verify_alpha_layers.py) 實測，下方圖層 1 原圖（`1752×2336`）的透明區為 **`91.0%`（`alpha=0` 占 `90.8%`）**！
+
+| 原海報（輸入參考） | 圖層 0：去杯去字自動補全底圖（`.jpg`） | 圖層 1：原位冰美式真透明層（`.png`, `91.0% Alpha`） |
+| :---: | :---: | :---: |
+| <img src="../images/test02_local_edit_iced.jpg" width="240" alt="Source Poster"> | <img src="../images/test03_layer0_bg.jpg" width="240" alt="Layer 0 Background"> | <img src="../images/test03_layer1_subject.png" width="240" alt="Layer 1 True Alpha PNG"> |
+
 - **Nano Banana 3（`86.3 秒` — 降維打擊）：**
   一次回覆直接輸出 **3 張尺寸全為 `1752×2336` 的獨立 PNG**，經腳本實測 Alpha 像素占比與棋盤格鋪底結果如下：
   1. **圖層 0（自動補全底圖）：** 透明區 **`0%`**，冰美式與三行文字全數抹除乾淨，僅留暖米白紙底、兩顆咖啡豆與牛皮紙小票，杯底原本遮住的紙面補全自然。
@@ -109,7 +134,19 @@
 第二轮：保持这台拍立得相机的轮廓、角度和透明背景完全不变，只把哑光橄榄绿机身改成拉丝银金属材质，其余细节与位置不动。
 ```
 
-### 3. 指令出來會長什麼樣？（`alpha < 16` 實測對比）
+### 3. 指令出來會長什麼樣？（`alpha < 16` 實測對比 + Google Flow 實跑透明貼紙）
+
+#### 📸 Google Flow 實跑原生透明貼紙與二次換材質對比（兩張皆為 `2048×2048` 真 RGBA PNG）
+
+> **實測腳本驗證（[`verify_alpha_layers.py`](../scripts/verify_alpha_layers.py)）：**  
+> - `test04a_camera_olive.png`：`2048×2048 mode=RGBA | TRUE ALPHA (57.5% alpha=0, 63.9% alpha<16)`  
+> - `test04b_camera_silver.png`：`2048×2048 mode=RGBA | TRUE ALPHA (62.6% alpha=0, 63.9% alpha<16)`  
+> **透明區占比精確鎖死 `63.9% → 63.9%`，小數點後一位零飄移！**
+
+| 第一輪：啞光橄欖綠貼紙（`.png`） | 第二輪：保輪廓改拉絲銀金屬（`.png`） |
+| :---: | :---: |
+| <img src="../images/test04a_camera_olive.png" width="300" alt="Olive Polaroid PNG"> | <img src="../images/test04b_camera_silver.png" width="300" alt="Brushed Silver Polaroid PNG"> |
+
 | 指標 | Nano Banana 3 | ChatGPT Images 2.6 |
 | :--- | :--- | :--- |
 | **是否真透明底** | **是（`Alpha=0` 真透明）** | **是（`Alpha=0` 真透明）** |
@@ -132,6 +169,9 @@
 ```
 
 ### 3. 指令出來會長什麼樣？（Gemini 硬限制揭密）
+
+> **Flow vs Gemini 網頁端功能差異提醒：** 本項「原生循環 GIF」功能位於 **Gemini 網頁端（製作圖片 → 格式切換 GIF）**，Google Flow 的 Image 模式主要用於靜態 `PNG/JPG` 生圖，Video 模式則輸出 `.mp4`。
+
 - **ChatGPT Images 2.6（`71.6 秒` — 開箱即用完勝）：**
   - 直接交出 **`411×402`（`486 KB`）的 1:1 標準循環 GIF**。
   - 角色毛髮質感、眼神、金色雙耳環、深灰西裝藍領帶全數鎖死，咖啡冒熱氣動畫自然，頂部粗體「早安打工人」清晰醒目，**下載後免裁切、免壓縮即可直接導入微信表情包**。
@@ -161,7 +201,14 @@
 标题写「百年地标 · 建筑对照」，左半部分画上海武康大楼（标注：原名诺曼底公寓、1924年建成、法国文艺复兴风格、武康路×淮海中路交叉口），右半部分画伦敦大本钟/伊丽莎白塔（标注：1859年建成、高约96米、哥特复兴风格、威斯敏斯特桥南侧），复古水彩建筑图鉴与引线标注风格，中文小字清晰锐利。
 ```
 
-### 3. 指令出來會長什麼樣？（各有絕活）
+### 3. 指令出來會長什麼樣？（各有絕活 + Google Flow 實跑圖鑑）
+
+#### 📸 Google Flow（`16:9 Widescreen` · 防呆指令「不要輸出代碼，直接出圖」）實跑成果
+
+<img src="../images/test06_arch_infographic.jpg" width="760" alt="Test 6 Architectural Infographic">
+
+> **實測觀察：** 加上「不要輸出代碼，直接出圖」後，Google Flow 一次穩出 `16:9` 復古水彩建築圖鑑，左側上海武康大樓（1924、諾曼底公寓、法國文藝復興風格）與右側倫敦大本鐘／伊麗莎白塔（1859、約96米、哥特復興風格）中英文小字清晰可讀。
+
 - **真實踩坑警示：** Gemini 看到開頭寫「聯網核對真實數據」，容易觸發純文字分析模式，改給你吐一大段考據文字和 SVG 代碼而不生圖！**解法：在 Gemini 明確補上「請直接生成一張……海報（不要輸出代碼，直接出圖）」。**
 - **ChatGPT Images 2.6（`41.4 秒`，`1672×941` — 勝在省心與高資訊密度）：**
   - 第一遍一句話直接聯網查證成功！準確寫出「原名『諾曼底公寓』」「1924年動工 · 1927年竣工」「伊麗莎白塔 / 俗稱『大本鐘』（Big Ben 實為大鐘）」等冷門細節，整張圖數十個繁簡漢字零錯字，排版像成熟文旅科普卡。
@@ -181,6 +228,13 @@ Candid vintage film photography of a young East Asian woman with a short black b
 ```
 
 ### 3. 指令出來會長什麼樣？
+
+#### 📸 Google Flow（`3:4 Portrait` · Kodak Portra 400）實跑成果
+
+| 實測 7 指令實跑（`3:4` 復古膠片廚房人像） | 關鍵觀察重點 |
+| :---: | :--- |
+| <img src="../images/test07_film_portrait.jpg" width="320" alt="Test 7 Kodak Portra 400 Portrait"> | • **自然膚質：** 零 AI 塑膠磨皮感，窗邊自然採光與顆粒感逼真<br>• **細節寫實：** 白色磁磚、熱水器銘牌、烤麵包機、瀝水架與紅番茄色彩通透 |
+
 - **Nano Banana 3（勝出 — 真實耐看）：**
   - 人物五官、膚色與咬番茄瞬間的神態自然，**零「AI 磨皮塑膠假人感」**。
   - 廚房白瓷磚、燃氣熱水器銘牌、烤麵包機、瀝水架與紅番茄色彩還原清透乾淨，光影過渡如同自然採光實拍膠片原片。
@@ -206,6 +260,15 @@ Candid vintage film photography of a young East Asian woman with a short black b
 ```
 
 ### 3. 指令出來會長什麼樣？
+
+#### 📸 Google Flow 實跑對比（原圖輸入 vs 一句話直出 3D 相機空間法線貼圖）
+
+| 輸入參考圖（`test04a` 拍立得貼紙） | 輸出結果：3D 表面法線貼圖（`test08_normal_map.jpg`） |
+| :---: | :---: |
+| <img src="../images/test04a_camera_olive.png" width="300" alt="Input Polaroid"> | <img src="../images/test08_normal_map.jpg" width="300" alt="3D Surface Normal Map"> |
+
+> **檢驗方式：** 觀察法線色彩是否對應正確三維朝向——相機頂面朝上（`+Y`）呈現**嫩綠色**、左側平面朝左（`-X`）呈現**青綠色**、正面朝向鏡頭（`+Z`）呈現**藍紫色**，且每個像素位置與外輪廓與原圖完全重疊。
+
 - **Nano Banana 3（`2048×2048` — 空間朝向正確，可用於管線）：**
   - 真正理解 3D 幾何朝向——機身頂面呈現標準**嫩綠色**、左側面對應**青色**、鏡頭正面呈**藍紫色**（僅外緣帶一圈極細淡紫描邊），匯入 Blender / Unreal / 影視後期可直接做重打光（Relighting）。
 - **ChatGPT Images 2.6（`1254×1254` — 淪為濾鏡）：**

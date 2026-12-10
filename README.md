@@ -38,6 +38,24 @@
 
 ---
 
+## 🖼️ Google Flow（Nano Banana 3）課堂實跑成果牆（`0 積分`實測）
+
+全部圖片均於內建瀏覽器 **Google Flow（`Nano Banana 3` · `2K` · `Thinking: High` · `0 credits`）** 按本指南指令實際跑出，學生可對照指令直接預覽輸出效果（原生透明圖層與貼紙保留真實 RGBA PNG 可供下載測試）：
+
+| 1. 中文海報＋品牌色號 | 2. 局部換杯＋自動補小票 | 3A. 圖層 0 自動補全底圖 | 3B. 圖層 1 真透明 PNG (`91.0%`) |
+| :---: | :---: | :---: | :---: |
+| <img src="images/test01_coffee_poster.jpg" width="200" alt="Test 1"> | <img src="images/test02_local_edit_iced.jpg" width="200" alt="Test 2"> | <img src="images/test03_layer0_bg.jpg" width="200" alt="Test 3 Layer 0"> | <img src="images/test03_layer1_subject.png" width="200" alt="Test 3 Layer 1"> |
+
+| 4A. 原生透明貼紙 (`63.9% Alpha`) | 4B. 保輪廓改拉絲銀 (`63.9% Alpha`) | 7. 日系膠片人像 (Portra 400) | 8. 3D 表面法線貼圖 |
+| :---: | :---: | :---: | :---: |
+| <img src="images/test04a_camera_olive.png" width="200" alt="Test 4A"> | <img src="images/test04b_camera_silver.png" width="200" alt="Test 4B"> | <img src="images/test07_film_portrait.jpg" width="200" alt="Test 7"> | <img src="images/test08_normal_map.jpg" width="200" alt="Test 8"> |
+
+| 6. 16:9 建築對照手繪資訊圖（防呆指令：`不要輸出代碼，直接出圖`） |
+| :---: |
+| <img src="images/test06_arch_infographic.jpg" width="680" alt="Test 6 Architectural Infographic"> |
+
+---
+
 ## 📖 章節目錄（教學指南全集）
 
 | 章節 | 內容重點 |
